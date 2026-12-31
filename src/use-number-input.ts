@@ -1,4 +1,4 @@
-import { isntNaN } from '@blackglory/prelude'
+import { isNaN, isntNull } from '@blackglory/prelude'
 import { useDerivedState } from './use-derived-state.js'
 
 export function useNumberInput({ value, lazy, onChange }: {
@@ -37,9 +37,9 @@ export function useNumberInput({ value, lazy, onChange }: {
             setDisplayValue(e.target.value)
           } else {
             if (e.target.reportValidity()) {
-              const newValue = e.target.valueAsNumber
+              const newValue = nanToNull(e.target.valueAsNumber)
 
-              if (isntNaN(newValue) && newValue !== value) {
+              if (isntNull(newValue) && newValue !== value) {
                 onChange(newValue, false)
               }
             }
@@ -47,9 +47,9 @@ export function useNumberInput({ value, lazy, onChange }: {
         }
       , onBlur(e) {
           if (e.target.checkValidity()) {
-            const newValue = e.target.valueAsNumber
+            const newValue = nanToNull(e.target.valueAsNumber)
 
-            if (isntNaN(newValue) && newValue !== value) {
+            if (isntNull(newValue) && newValue !== value) {
               setDisplayValue(newValue.toString())
 
               onChange(newValue, true)
@@ -67,4 +67,10 @@ export function useNumberInput({ value, lazy, onChange }: {
       }
     }
   }
+}
+
+function nanToNull(value: number): number | null {
+  return isNaN(value)
+       ? null
+       : value
 }
