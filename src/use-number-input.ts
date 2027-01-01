@@ -13,6 +13,7 @@ export function useNumberInput({ value, lazy, onChange }: {
   getInputProps(): Required<Pick<
     React.ComponentPropsWithoutRef<'input'>
   , 'type'
+  | 'step'
   | 'value'
   | 'onChange'
   | 'onBlur'
@@ -24,6 +25,8 @@ export function useNumberInput({ value, lazy, onChange }: {
     getInputProps() {
       return {
         type: 'number'
+        // 用特殊值any覆盖默认值1, 以绕开HTML在相关校验上的反直觉设计.
+      , step: 'any'
         // `input[type='number']`的特异行为:
         // 如果设置的value与元素内部的值在数字上相同, 则界面不会发生更新.
         // 要解决这个问题需要对DOM快速更新两次: 清空, 然后重新设置值, 不适用于React的受控组件模型.

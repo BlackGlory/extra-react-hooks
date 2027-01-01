@@ -238,6 +238,7 @@ function useNumberInput(params: {
   getInputProps(): Required<Pick<
     React.ComponentPropsWithoutRef<'input'>
   , 'type'
+  | 'step'
   | 'value'
   | 'onChange'
   | 'onBlur'
