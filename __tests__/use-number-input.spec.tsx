@@ -1,10 +1,10 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, test, expect, vi } from 'vitest'
 import { userEvent } from '@testing-library/user-event'
 import { render, fireEvent, screen } from '@testing-library/react'
 import { useNumberInput } from '@src/use-number-input.js'
 
 describe('useNumberInput', () => {
-  it('value', () => {
+  test('value', () => {
     const onChangeHandler = vi.fn()
     const value = 1
 
@@ -16,7 +16,7 @@ describe('useNumberInput', () => {
 
   describe('lazy = false', () => {
     describe('onChange', () => {
-      it('number', async () => {
+      test('number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -31,11 +31,10 @@ describe('useNumberInput', () => {
         await userEvent.type(input, '2')
 
         expect(input.value).toBe('1')
-        expect(onChangeHandler).toHaveBeenCalledTimes(1)
-        expect(onChangeHandler).toBeCalledWith(12, false)
+        expect(onChangeHandler).toHaveBeenCalledExactlyOnceWith(12, false)
       })
 
-      it('not a number', async () => {
+      test('not a number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -51,12 +50,12 @@ describe('useNumberInput', () => {
         await userEvent.keyboard('[Backspace]')
 
         expect(input.value).toBe('1')
-        expect(onChangeHandler).not.toBeCalled()
+        expect(onChangeHandler).not.toHaveBeenCalled()
       })
     })
 
     describe('onBlur', () => {
-      it('number', async () => {
+      test('number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -77,7 +76,7 @@ describe('useNumberInput', () => {
         expect(onChangeHandler).nthCalledWith(2, 1, true)
       })
 
-      it('not a number', async () => {
+      test('not a number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -94,15 +93,14 @@ describe('useNumberInput', () => {
         fireEvent.blur(input)
 
         expect(input.value).toBe('1')
-        expect(onChangeHandler).toHaveBeenCalledTimes(1)
-        expect(onChangeHandler).toBeCalledWith(1, true)
+        expect(onChangeHandler).toHaveBeenCalledExactlyOnceWith(1, true)
       })
     })
   })
 
   describe('lazy = true', () => {
     describe('onChange', () => {
-      it('number', async () => {
+      test('number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -117,10 +115,10 @@ describe('useNumberInput', () => {
         await userEvent.type(input, '2')
 
         expect(input.value).toBe('12')
-        expect(onChangeHandler).not.toBeCalled()
+        expect(onChangeHandler).not.toHaveBeenCalled()
       })
 
-      it('not a number', async () => {
+      test('not a number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -136,12 +134,12 @@ describe('useNumberInput', () => {
         await userEvent.keyboard('[Backspace]')
 
         expect(input.value).toBe('')
-        expect(onChangeHandler).not.toBeCalled()
+        expect(onChangeHandler).not.toHaveBeenCalled()
       })
     })
 
     describe('onBlur', () => {
-      it('number', async () => {
+      test('number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -157,11 +155,10 @@ describe('useNumberInput', () => {
         fireEvent.blur(input)
 
         expect(input.value).toBe('12')
-        expect(onChangeHandler).toHaveBeenCalledTimes(1)
-        expect(onChangeHandler).toBeCalledWith(12, true)
+        expect(onChangeHandler).toHaveBeenCalledExactlyOnceWith(12, true)
       })
 
-      it('not a number', async () => {
+      test('not a number', async () => {
         const onChangeHandler = vi.fn()
         const value = 1
         render(
@@ -178,8 +175,7 @@ describe('useNumberInput', () => {
         fireEvent.blur(input)
 
         expect(input.value).toBe('1')
-        expect(onChangeHandler).toHaveBeenCalledTimes(1)
-        expect(onChangeHandler).toBeCalledWith(1, true)
+        expect(onChangeHandler).toHaveBeenCalledExactlyOnceWith(1, true)
       })
     })
   })
