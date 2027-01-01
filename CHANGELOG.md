@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.9.4](https://github.com/BlackGlory/extra-react-hooks/compare/v0.9.3...v0.9.4) (2027-01-01)
+
+
+### Features
+
+* **use-number-input:** override the default step with "any" ([002e255](https://github.com/BlackGlory/extra-react-hooks/commit/002e2556ee51d990c1f1141f6431d5f1c8789989))
+
 ### [0.9.3](https://github.com/BlackGlory/extra-react-hooks/compare/v0.9.2...v0.9.3) (2026-10-26)
 
 
